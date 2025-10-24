@@ -15,6 +15,8 @@ public class KafkaConsumer {
 public void consumerEvent(byte[] event){
     try {
         PatientEvent patientEvent = PatientEvent.parseFrom(event);
+        log.info("Received Patient Event from Kafka Consumer [PatientId={},PatientName={},PatientEmail={}]",patientEvent.getPatientId()
+        ,patientEvent.getName(),patientEvent.getEmail());
     } catch (InvalidProtocolBufferException e) {
        log.error("error deserializing event{}",e.getMessage());
     }

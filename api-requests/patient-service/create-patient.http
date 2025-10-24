@@ -5,9 +5,9 @@ Content-Type: application/json
 
 
 {
-"name": " service PATient ",
-"address":"manwar",
-  "email": "b@dgmail.com",
+"name": " kafka ",
+"address":"tesst",
+  "email": "h@dgmail.com",
 "dateOfBirth":"2002-02-02",
   "registeredDate": "2018-09-09"
 
