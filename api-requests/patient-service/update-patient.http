@@ -1,0 +1,15 @@
+### GET request to example server
+PUT http://localhost:4000/patients/123e4567-e89b-12d3-a456-426614174000
+Content-Type: application/json
+
+
+
+{
+  "name": "ny",
+  "address":"s",
+"email": "dk@gmail.com",
+  "dateOfBirth":"2002-02-02"
+
+
+}
+###

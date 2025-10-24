@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="c51cb9e4-6b49-494c-800a-9736fe920707" name="patient-service-db Mapping">
+      <data-sources db="d775fe33-0d03-4d8a-9d91-a705de034f76" />
+      <scope>
+        <node kind="database" qname="@" />
+      </scope>
+    </mapping>
+  </component>
+</project>
