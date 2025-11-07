@@ -1,13 +1,12 @@
 ### GET request to example server
-POST http://localhost:4001/patients
+POST http://lb-5fe9d555.elb.localhost.localstack.cloud:4004/api/patients
 Content-Type: application/json
-
-
+Authorization: Bearer {{token}}
 
 {
-"name": " kafka ",
-"address":"tesst",
-  "email": "h@dgmail.com",
+"name": " final  ",
+"address":"version",
+  "email": "abc@gmail.com",
 "dateOfBirth":"2002-02-02",
   "registeredDate": "2018-09-09"
 
