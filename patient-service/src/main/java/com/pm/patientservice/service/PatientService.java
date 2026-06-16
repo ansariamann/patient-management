@@ -54,12 +54,12 @@ public class PatientService {
         patient.setAddress(patientRequestDTO.getAddress());
         patient.setDateOfBirth(LocalDate.parse(patientRequestDTO.getDateOfBirth()));
         Patient updatedPatient = patientRepository.save(patient);
+        kafkaProducer.sendUpdateEvent(updatedPatient);
         return PatientMapper.toDto(updatedPatient);
-
-        
     }
 
     public void deletePatient(UUID id){
         patientRepository.deleteById(id);
+        kafkaProducer.sendDeleteEvent(id.toString());
     }
 }

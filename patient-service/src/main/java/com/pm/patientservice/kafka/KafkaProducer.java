@@ -19,12 +19,39 @@ public class KafkaProducer {
         PatientEvent patientEvent = PatientEvent.newBuilder().setPatientId(patient.getId().toString())
                 .setName(patient.getName())
                 .setEmail(patient.getEmail())
-                .setEventType("PATIENT CREATED").build();
+                .setEventType("PATIENT_CREATED").build();
     try {
 kafkaTemplate.send("patient", patientEvent.toByteArray());
     }catch (Exception e){
         log.error("Error sending event to kafka",patientEvent);
     }
     }
-}
 
+    public void sendUpdateEvent(Patient patient) {
+        PatientEvent patientEvent = PatientEvent.newBuilder()
+                .setPatientId(patient.getId().toString())
+                .setName(patient.getName())
+                .setEmail(patient.getEmail())
+                .setEventType("PATIENT_UPDATED").build();
+        try {
+            kafkaTemplate.send("patient", patientEvent.toByteArray());
+            log.info("Published PATIENT_UPDATED event for patient {}", patient.getId());
+        } catch (Exception e) {
+            log.error("Error sending update event to kafka: {}", e.getMessage());
+        }
+    }
+
+    public void sendDeleteEvent(String patientId) {
+        PatientEvent patientEvent = PatientEvent.newBuilder()
+                .setPatientId(patientId)
+                .setName("")
+                .setEmail("")
+                .setEventType("PATIENT_DELETED").build();
+        try {
+            kafkaTemplate.send("patient", patientEvent.toByteArray());
+            log.info("Published PATIENT_DELETED event for patient {}", patientId);
+        } catch (Exception e) {
+            log.error("Error sending delete event to kafka: {}", e.getMessage());
+        }
+    }
+}

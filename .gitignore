@@ -1,0 +1,14 @@
+# Maven build output
+**/target/
+*.class
+
+# IDE metadata
+.idea/
+*.iml
+.vscode/
+
+# CDK output
+**/cdk.out/
+
+# Log files
+*.log

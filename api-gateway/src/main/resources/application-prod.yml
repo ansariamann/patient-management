@@ -22,6 +22,14 @@ spring:
                 - StripPrefix=1
                 - JwtValidation
 
+            - id: billing-service-route
+              uri: http://host.docker.internal:4001
+              predicates:
+                - Path=/api/billing/**
+              filters:
+                - StripPrefix=1
+                - JwtValidation
+
             - id: api-docs-patient-route
               uri: http://host.docker.internal:4000
               predicates:
