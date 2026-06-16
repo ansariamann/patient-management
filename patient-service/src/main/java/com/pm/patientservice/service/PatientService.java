@@ -20,6 +20,7 @@ import java.util.UUID;
 
 @Service
 public class PatientService {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PatientService.class);
     private final PatientRepository patientRepository;
     private final BillingServiceGrpcClient billingServiceGrpcClient;
     private final KafkaProducer kafkaProducer;
@@ -40,7 +41,12 @@ public class PatientService {
             throw new EmailAlreadyExistsException("A patient with this id exists"+ patientRequestDTO.getEmail());
         }
         Patient pt = patientRepository.save(PatientMapper.toModel(patientRequestDTO));
-        billingServiceGrpcClient.createBillingAccount(pt.getId().toString(),pt.getName(),pt.getEmail());
+        try {
+            billingServiceGrpcClient.createBillingAccount(pt.getId().toString(),pt.getName(),pt.getEmail());
+        } catch (Exception e) {
+            log.error("Failed to create billing account via gRPC for patient {}: {}. Downstream billing account will be synced via Kafka event.", 
+                    pt.getId(), e.getMessage());
+        }
         kafkaProducer.sendEvent(pt);
         return PatientMapper.toDto(pt);
     }

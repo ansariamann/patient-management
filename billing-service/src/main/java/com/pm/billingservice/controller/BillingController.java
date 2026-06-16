@@ -38,6 +38,18 @@ public class BillingController {
         return ResponseEntity.ok(account);
     }
 
+    @PostMapping
+    @Operation(summary = "Create billing account")
+    public ResponseEntity<BillingAccountResponseDTO> createBillingAccount(
+            @Valid @RequestBody com.pm.billingservice.dto.BillingAccountCreateRequestDTO request) {
+        BillingAccountResponseDTO account = billingService.createBillingAccount(
+                request.getPatientId(),
+                request.getName(),
+                request.getEmail()
+        );
+        return ResponseEntity.ok(account);
+    }
+
     @PutMapping("/{patientId}/status")
     @Operation(summary = "Update billing account status")
     public ResponseEntity<BillingAccountResponseDTO> updateAccountStatus(
